@@ -1,0 +1,56 @@
+# pre-push-check
+
+A [Claude Code](https://code.claude.com/docs/en/skills) skill that checks a Git repository before you push it to GitHub. It reads and reports. It is told never to edit, commit or push.
+
+## What it checks
+
+1. The local copy of the GitHub branch is up to date
+2. Uncommitted changes
+3. Which GitHub repository will receive the push
+4. The commits waiting to be pushed, and the author email they expose
+5. Tracked files that look like real scan results
+6. Passwords, keys, emails and personal paths in current files
+7. Passwords and keys left in old commits
+8. Whether the README matches the files
+
+It ends with a verdict: READY or NOT READY.
+
+## Install
+
+PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force -Path "$HOME\.claude\skills"
+Copy-Item -Recurse "skills\pre-push-check" "$HOME\.claude\skills\"
+```
+
+Bash:
+
+```bash
+mkdir -p ~/.claude/skills
+cp -r skills/pre-push-check ~/.claude/skills/
+```
+
+## Use
+
+Open your repository in Claude Code and ask "Can I push this repo safely?", or type `/pre-push-check`.
+
+The report is written in French. To change that, edit "Write in French" in SKILL.md.
+
+## Tests
+
+Tested by hand in Claude Code on Windows, with invented data:
+
+| Repository | Runs | Result |
+|---|---|---|
+| Clean | 2 | READY |
+| Four planted problems | 2 | NOT READY, 4 of 4 found |
+| Password deleted, but still in an old commit | 1 | NOT READY, commit found |
+
+The first four runs were done before check 7 was added.
+
+## Known limits
+
+- It searches for keywords, so a secret with an unusual name can be missed.
+- It is a set of instructions, not a barrier: Claude can still skip a step.
+- Only a few runs were done. Do not rely on it alone.

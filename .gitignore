@@ -1,0 +1,350 @@
+# ==============================================================================
+# .gitignore - Pentest / Bash / Python / PowerShell / MySQL / Docker / Kubernetes
+# ------------------------------------------------------------------------------
+# Location: root of the LOCAL repository. Commit it BEFORE any other file.
+#
+# Syntax reminder:
+#   *.ext      every file with this extension, in every folder
+#   folder/    a whole folder (the trailing / means "folders only")
+#   /file      only at the root of the repository
+#   !file      exception: Git keeps seeing this file
+#   #          comment, ALWAYS alone on its line
+#
+# Files already tracked by Git are NOT ignored: git rm --cached <file>
+# ==============================================================================
+
+
+# === 1. SECRETS AND CREDENTIALS ===============================================
+# Environment variables (templates without real values can be committed)
+.env
+.env.*
+*.env
+!.env.example
+!.env.sample
+!.env.template
+.envrc
+.direnv/
+
+# Private keys and certificate containers
+*.key
+*.pem
+*.ppk
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+id_ecdsa*
+.ssh/
+
+# Credential files
+.netrc
+.git-credentials
+.pgpass
+.my.cnf
+.mylogin.cnf
+.pypirc
+.npmrc
+.vault-token
+.vault_pass
+.aws/
+.azure/
+.docker/
+.credentials.json
+credentials.json
+client_secret*.json
+service-account*.json
+http-client.private.env.json
+sftp-config.json
+.secrets
+secrets/
+secrets.json
+secrets.toml
+secrets.yml
+secrets.yaml
+creds.txt
+credentials.txt
+passwords.txt
+
+# Password managers and VPN profiles (HTB, THM, clients)
+*.kdbx
+*.kdb
+*.ovpn
+
+
+# === 2. PENTEST: ENGAGEMENT DATA ==============================================
+# Working folders: client or target data
+loot/
+scans/
+engagements/
+clients/
+
+# Nmap (-oN, -oG; store the XML output of -oX in scans/)
+*.nmap
+*.gnmap
+
+# Network captures
+*.pcap
+*.pcapng
+*.pcap.gz
+*.cap
+
+# Tool projects and exports
+*.burp
+*.nessus
+*_BloodHound.zip
+.msf4/
+
+# Hashes, Kerberos tickets and cracking results
+hashes.txt
+*.hash
+*.hashes
+*.hccapx
+*.hc22000
+*.kirbi
+*.ccache
+*.potfile
+*.pot
+ntds.dit
+
+# secretsdump output and Windows registry hives (SAM, SYSTEM)
+*.ntds
+*.ntds.*
+*.sam
+*.secrets
+*.save
+*.hive
+
+# Interrupted sessions: Hydra, John the Ripper, masscan
+hydra.restore
+john.rec
+paused.conf
+
+# Memory dumps
+*.dmp
+*.mdmp
+*.stackdump
+
+
+# === 3. BASH / LINUX ==========================================================
+# Logs and runtime files
+*.log
+logs/
+*.pid
+*.pid.lock
+nohup.out
+
+# Temporary files and backup copies
+*.tmp
+*.temp
+.cache/
+*.bak
+*.backup
+*.old
+*.orig
+*~
+
+# Archives created by backup scripts
+*backup*.tar
+*backup*.tar.*
+*backup*.tgz
+*backup*.zip
+
+# Vim
+*.swp
+*.swo
+*.un~
+Session.vim
+.netrwhist
+
+# Shell history and desktop files
+.bash_history
+.zsh_history
+.directory
+.Trash-*/
+.fuse_hidden*
+.nfs*
+
+
+# === 4. PYTHON ================================================================
+# Bytecode and compiled modules
+__pycache__/
+*.py[codz]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+pyvenv.cfg
+__pypackages__/
+
+# Packaging
+build/
+dist/
+sdist/
+wheels/
+*.egg-info/
+*.egg
+.eggs/
+.installed.cfg
+pip-log.txt
+
+# Tests, coverage, linters
+.pytest_cache/
+.hypothesis/
+.mypy_cache/
+.dmypy.json
+.pyre/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Frameworks (Django, Flask)
+local_settings.py
+instance/
+
+# Notebooks, history, VS Code Code Runner
+.ipynb_checkpoints/
+.python_history
+tempCodeRunnerFile.py
+
+
+# === 5. POWERSHELL ============================================================
+# Export-Clixml output may contain credentials
+*.clixml
+*.credential.xml
+ConsoleHost_history.txt
+PowerShell_transcript.*.txt
+
+
+# === 6. MYSQL / DATABASES =====================================================
+# Handwritten .sql files stay tracked; only dumps are ignored
+dump*.sql
+*_dump.sql
+backup*.sql
+*.dump
+*.sql.gz
+*.sql.zip
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+.mysql_history
+mysql-data/
+
+
+# === 7. DOCKER / KUBERNETES ===================================================
+# Docker Compose settings specific to this machine
+docker-compose.override.yml
+docker-compose.override.yaml
+compose.override.yml
+compose.override.yaml
+
+# Cluster access and Kubernetes Secrets (base64 is encoding, NOT encryption)
+.kube/
+kubeconfig
+*.kubeconfig
+secret.yaml
+secret.yml
+*-secret.yaml
+*-secret.yml
+
+# Sealed Secrets are encrypted: safe to commit
+!*sealed-secret.yaml
+!*sealed-secret.yml
+
+
+# === 8. CLAUDE CODE ===========================================================
+# Personal files. CLAUDE.md and .claude/settings.json stay tracked.
+**/.claude/settings.local.json
+**/.claude/worktrees/
+CLAUDE.local.md
+
+
+# === 9. EDITORS: VS CODE / OBSIDIAN / JETBRAINS ===============================
+# Ignore .vscode except the configuration worth sharing
+**/.vscode/*
+!**/.vscode/settings.json
+!**/.vscode/extensions.json
+!**/.vscode/launch.json
+!**/.vscode/tasks.json
+!**/.vscode/*.code-snippets
+*.code-workspace
+*.vsix
+.history/
+
+# Obsidian
+**/.obsidian/workspace*.json
+.trash/
+
+# JetBrains (PyCharm, IntelliJ)
+.idea/
+
+
+# === 10. OPERATING SYSTEMS AND OFFICE =========================================
+# Windows
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+._*
+__MACOSX/
+.Spotlight-V100
+.Trashes
+
+# Temporary files of open Office and LibreOffice documents
+~$*
+.~lock.*#
+
+
+# === 11. VIRTUAL MACHINES =====================================================
+# Too large: GitHub rejects files over 100 MiB
+*.iso
+*.ova
+*.vmdk
+*.vdi
+*.qcow2
+.vagrant/
+
+
+# === 12. TERRAFORM / ANSIBLE / NODE.JS ========================================
+# Terraform state often contains secrets in clear text
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+.terraformrc
+terraform.rc
+
+# Ansible
+.ansible/
+*.retry
+
+# Node.js
+node_modules/
+.npm/
+.eslintcache
+
+
+# === 13. OPTIONAL: remove the leading "# " to enable ==========================
+# *.zip
+# *.tar.gz
+# *.7z
+# *.csv
+#
+# Claude Code MCP configuration: enable if a token is hardcoded in it
+# .mcp.json
