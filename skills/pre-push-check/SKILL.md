@@ -1,6 +1,9 @@
 ---
 name: pre-push-check
 description: Checks a Git repository before it is pushed to GitHub. Use when the user wants to push, publish or share a repository, or asks if it is safe to push.
+# Optional fields (remove the # to activate):
+# allowed-tools: Bash(git status *) Bash(git remote -v)
+# model: sonnet
 ---
 
 Check the current repository, then report. Do not edit, commit or push anything.
