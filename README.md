@@ -17,6 +17,22 @@ It ends with a verdict: READY or NOT READY.
 
 ## Install
 
+### As a plugin (recommended)
+
+In a terminal:
+
+```text
+claude plugin marketplace add inteltechsys/pre-push-check
+claude plugin install pre-push-check-plugin@pre-push-check-marketplace
+```
+
+Then open a new Claude Code session and type `/pre-push-check-plugin:pre-push-check`.
+
+The plugin contains the skill only. It does not install the hook described below.
+
+### By hand
+
+
 PowerShell:
 
 ```powershell
@@ -51,7 +67,7 @@ Tested by hand in Claude Code on Windows, with invented data:
 
 | Repository | Runs | Result |
 |---|---|---|
-| Clean | 2 | READY |
+| Clean | 4 | READY |
 | Four planted problems | 2 | NOT READY, 4 of 4 found |
 | Password deleted, but still in an old commit | 1 | NOT READY, commit found |
 

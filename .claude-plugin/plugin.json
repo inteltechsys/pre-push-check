@@ -1,0 +1,8 @@
+{
+  "name": "pre-push-check-plugin",
+  "description": "Checks a Git repository before you push it to GitHub: secrets, exposed emails and old commits",
+  "version": "1.0.0",
+  "author": {
+    "name": "inteltechsys"
+  }
+}

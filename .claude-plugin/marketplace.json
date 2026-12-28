@@ -1,0 +1,14 @@
+{
+  "name": "pre-push-check-marketplace",
+  "description": "Claude Code plugins by inteltechsys",
+  "owner": {
+    "name": "inteltechsys"
+  },
+  "plugins": [
+    {
+      "name": "pre-push-check-plugin",
+      "source": "./",
+      "description": "Checks a Git repository before you push it to GitHub: secrets, exposed emails and old commits"
+    }
+  ]
+}
