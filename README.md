@@ -37,6 +37,14 @@ Open your repository in Claude Code and ask "Can I push this repo safely?", or t
 
 The report is written in French. To change that, edit "Write in French" in SKILL.md.
 
+## Included hook
+
+This repository also contains a Claude Code hook, in `.claude/settings.json`. When you open this repository in Claude Code and trust the folder, the hook stops Claude from running `git push`. You can still push from your own terminal.
+
+- It only works in this repository. To use it elsewhere, copy the hook into the `.claude/settings.json` of your own project.
+- It needs PowerShell. It was tested once, on Windows.
+- It looks for the exact text `git push`, so another way of writing the command can pass.
+
 ## Tests
 
 Tested by hand in Claude Code on Windows, with invented data:

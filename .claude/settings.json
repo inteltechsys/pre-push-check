@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "if ([Console]::In.ReadToEnd() -match 'git push') { [Console]::Error.WriteLine('Push blocked by my hook'); exit 2 }"
+          }
+        ]
+      }
+    ]
+  }
+}
