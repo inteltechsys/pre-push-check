@@ -251,7 +251,7 @@ What was tested on each system:
 | Part | Windows | Linux |
 |---|---|---|
 | Skill in Claude Code | Yes | Not yet |
-| Plugin installation | Yes, from a local folder | Yes, from GitHub |
+| Plugin installation | Yes, from GitHub and from a local folder | Yes, from GitHub |
 | Hook | Yes, in Claude Code | Script only, not yet in Claude Code |
 
 ## Known limits
