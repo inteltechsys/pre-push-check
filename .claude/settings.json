@@ -6,8 +6,9 @@
         "hooks": [
           {
             "type": "command",
-            "shell": "powershell",
-            "command": "if ([Console]::In.ReadToEnd() -match 'git push') { [Console]::Error.WriteLine('Push blocked by my hook'); exit 2 }"
+            "shell": "bash",
+            "command": "sh \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block-git-push-hook.sh\"",
+            "statusMessage": "Running block-git-push-hook"
           }
         ]
       }

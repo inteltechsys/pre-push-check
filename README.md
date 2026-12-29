@@ -55,10 +55,11 @@ The report is written in French. To change that, edit "Write in French" in SKILL
 
 ## Included hook
 
-This repository also contains a Claude Code hook, in `.claude/settings.json`. When you open this repository in Claude Code and trust the folder, the hook stops Claude from running `git push`. You can still push from your own terminal.
+This repository also contains a Claude Code hook named `block-git-push-hook`. When you open this repository in Claude Code and trust the folder, the hook stops Claude from running `git push`. You can still push from your own terminal.
 
-- It only works in this repository. To use it elsewhere, copy the hook into the `.claude/settings.json` of your own project.
-- It needs PowerShell. It was tested once, on Windows.
+- The script is `.claude/hooks/block-git-push-hook.sh`. The file `.claude/settings.json` tells Claude Code when to run it.
+- It only works in this repository. To use it elsewhere, copy the script and the `hooks` part of `settings.json` into the `.claude` folder of your own project.
+- It is one script for Linux, macOS and Windows. On Windows, it needs [Git for Windows](https://git-scm.com/download/win), which includes Git Bash.
 - It looks for the exact text `git push`, so another way of writing the command can pass.
 
 ## Tests
